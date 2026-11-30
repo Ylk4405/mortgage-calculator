@@ -9,8 +9,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root{
-    --navy:#0A2A52;
-    --navy-2:#0F3A72;
+    --navy:#0b2878;
+    --navy-2:#183b91;
     --blue:#1B5FD6;
     --blue-light:#4F8AEE;
     --sky:#EAF1FD;
@@ -21,9 +21,9 @@
     --line:#D9E3F2;
     --good:#1C8A5A;
     --good-bg:#E5F6ED;
-    --warn:#B4772A;
-    --warn-bg:#FBF1E0;
-    --gold:#C9A14A;
+    --warn:#b42335;
+    --warn-bg:#fff0f2;
+    --gold:#ff4052;
     --white:#FFFFFF;
     --radius:14px;
   }
@@ -35,7 +35,7 @@
   header.brand{background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 100%);margin:0 0 26px;padding:22px 24px;border-radius:0 0 18px 18px;}
   .brand-row{max-width:1132px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
   .brand-id{display:flex;align-items:center;gap:13px;}
-  .brand-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--gold),#A3812F);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--navy);flex-shrink:0;}
+  .brand-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,var(--gold),#c92c40);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--navy);flex-shrink:0;}
   .brand-name{font-family:'Fraunces',serif;font-weight:700;font-size:19px;color:#fff;letter-spacing:.01em;line-height:1.1;}
   .brand-name span{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:3px;}
   .broker-id{text-align:right;color:#C9D7EC;font-size:12.5px;line-height:1.55;}
@@ -84,7 +84,7 @@
   .meter-track{height:8px;border-radius:5px;background:var(--line);position:relative;margin-bottom:10px;}
   .meter-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--blue-light),var(--blue));}
   input[type=range].down-slider{-webkit-appearance:none;width:100%;height:8px;background:transparent;margin:-18px 0 10px;position:relative;}
-  input[type=range].down-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer;margin-top:-5px;box-shadow:0 1px 3px rgba(10,42,82,.3);}
+  input[type=range].down-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer;margin-top:-5px;box-shadow:0 1px 3px rgba(11,40,120,.3);}
   input[type=range].down-slider::-webkit-slider-runnable-track{height:8px;background:transparent;}
   input[type=range].down-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer;}
   input[type=range].down-slider::-moz-range-track{height:8px;background:transparent;}
@@ -139,7 +139,7 @@
   .decision .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px;}
   .decision h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin:0 0 6px;color:var(--navy);line-height:1.35;}
   .decision h3 b{color:var(--blue);font-weight:700;}
-  .decision .range-note{font-size:12.5px;color:#B4772A;margin:0 0 14px;}
+  .decision .range-note{font-size:12.5px;color:#b42335;margin:0 0 14px;}
   .decision .broker-line{font-size:12.5px;color:var(--ink-soft);margin-top:12px;border-top:1px solid var(--line);padding-top:12px;}
   .decision .broker-line b{color:var(--navy);}
 
@@ -174,15 +174,14 @@
   footer.site b{color:var(--navy);}
 </style>
 <style>
-.site-shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;padding:0 24px 32px;align-items:start}.sidebar{position:sticky;top:20px;background:white;border:1px solid #d9e3f2;border-radius:10px;padding:14px}.sidebar nav{display:flex;flex-direction:column;gap:8px;margin:0}.sidebar nav a{display:block;color:#0a2a52;background:#f4f7fc;padding:12px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600}.sidebar nav a[aria-current]{background:#1b5fd6;color:white}.nav-label{font-size:10px;letter-spacing:.1em;color:#5b6b84;padding:5px 10px}.site-shell>.wrap,.site-shell>main{width:100%;max-width:none;min-width:0;margin:0;padding:0 0 30px}header.brand{border-radius:0;margin-bottom:26px}header.brand .brand-row{max-width:1452px;width:100%}.brand-mark{flex-shrink:0}@media(max-width:760px){.site-shell{grid-template-columns:1fr;padding:0 12px;gap:16px}.sidebar{position:static}.sidebar nav{flex-direction:column}.site-shell>.wrap,.site-shell>main{padding:0 0 24px}}@media print{.sidebar{display:none}.site-shell{display:block;padding:0}}
-</style><style>body{font:15px system-ui,sans-serif}.page-head h1{font:700 30px system-ui,sans-serif}.card,.hero{border-radius:10px}.card{padding:20px}h2.card-title{font:700 17px system-ui,sans-serif}.hero{background:#0a2a52;border-top:4px solid #c9a14a}.hero .amount,.hero-grid .item .v,.cash-card .big,.down-amt-row .amt{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}.hero .amount{font-size:36px}.hero-grid .item{background:#12365f;padding:10px;border-radius:6px}.layout{grid-template-columns:minmax(270px, .85fr) minmax(0,1.4fr);gap:16px}.card+.card{margin-top:16px}input[type=text],input[type=number],select{border-radius:6px;background:#f8faff;font-family:system-ui,sans-serif}.decision h3{font-family:system-ui,sans-serif}table.compare{font-size:12px}@media(max-width:1100px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.hero-grid{grid-template-columns:1fr 1fr}.card,.hero{padding:14px}table.compare td,table.compare th{padding:6px 3px;font-size:10px}}</style></head>
+.site-shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;padding:0 24px 32px;align-items:start}.sidebar{position:sticky;top:20px;background:white;border:1px solid #d9e3f2;border-radius:10px;padding:14px}.sidebar nav{display:flex;flex-direction:column;gap:8px;margin:0}.sidebar nav a{display:block;color:#0b2878;background:#f4f7fc;padding:12px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600}.sidebar nav a[aria-current]{background:#1b5fd6;color:white}.nav-label{font-size:10px;letter-spacing:.1em;color:#5b6b84;padding:5px 10px}.site-shell>.wrap,.site-shell>main{width:100%;max-width:none;min-width:0;margin:0;padding:0 0 30px}header.brand{border-radius:0;margin-bottom:26px}header.brand .brand-row{max-width:1452px;width:100%}.brand-mark{flex-shrink:0}@media(max-width:760px){.site-shell{grid-template-columns:1fr;padding:0 12px;gap:16px}.sidebar{position:static}.sidebar nav{flex-direction:column}.site-shell>.wrap,.site-shell>main{padding:0 0 24px}}@media print{.sidebar{display:none}.site-shell{display:block;padding:0}}
+</style><style>body{font:15px system-ui,sans-serif}.page-head h1{font:700 30px system-ui,sans-serif}.card,.hero{border-radius:10px}.card{padding:20px}h2.card-title{font:700 17px system-ui,sans-serif}.hero{background:#0b2878;border-top:4px solid #ff4052}.hero .amount,.hero-grid .item .v,.cash-card .big,.down-amt-row .amt{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}.hero .amount{font-size:36px}.hero-grid .item{background:#12365f;padding:10px;border-radius:6px}.layout{grid-template-columns:minmax(270px, .85fr) minmax(0,1.4fr);gap:16px}.card+.card{margin-top:16px}input[type=text],input[type=number],select{border-radius:6px;background:#f8faff;font-family:system-ui,sans-serif}.decision h3{font-family:system-ui,sans-serif}table.compare{font-size:12px}@media(max-width:1100px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.hero-grid{grid-template-columns:1fr 1fr}.card,.hero{padding:14px}table.compare td,table.compare th{padding:6px 3px;font-size:10px}}</style><style>header.brand{background:#fff!important;border-bottom:3px solid #ff4052}.brand-id img{display:block;width:220px;height:auto;max-width:100%}.broker-id,.broker-id b,header.brand .broker-id a,.broker-id a{color:#0b2878!important}.sidebar nav a[aria-current]{background:#0b2878;border-left:4px solid #ff4052}body{accent-color:#0b2878}</style></head>
 <body>
 
 <header class="brand">
   <div class="brand-row">
     <div class="brand-id">
-      <div class="brand-mark">M</div>
-      <div class="brand-name">Capital M<span>Mortgage Advisory</span></div>
+      <img id="capital_logo" alt="Capital M" width="220" height="83" src="data:image/png;base64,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">
     </div>
     <div class="broker-id">
       <b>Joseph Kohn</b><br>
@@ -725,7 +724,7 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
   if(![0,1,2,3,4].some(include)){alert('Select at least one section.');return;}
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:'pt', format:'letter'});
-  const navy=[10,42,82], blue=[27,95,214], soft=[91,107,132], ink=[18,32,56], gold=[201,161,74];
+  const navy=[11,40,120], blue=[27,95,214], soft=[91,107,132], ink=[18,32,56], gold=[255,64,82];
   const margin = 54;
   let y = margin;
 
@@ -733,19 +732,11 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
   const i = currentInputs();
   const r = lastResult;
 
-  doc.setFillColor(...navy);
-  doc.rect(0,0,612,96,'F');
-  doc.setFillColor(...gold);
-  doc.circle(70,46,17,'F');
-  doc.setTextColor(...navy); doc.setFont('helvetica','bold'); doc.setFontSize(15);
-  doc.text('M', 70, 51, {align:'center'});
-  doc.setTextColor(255,255,255);
-  doc.setFont('helvetica','bold'); doc.setFontSize(17);
-  doc.text('Capital M Mortgage Advisory', 100, 42);
+  doc.setFillColor(255,255,255);doc.rect(0,0,612,96,'F');doc.addImage(document.getElementById('capital_logo').src,'PNG',40,15,145,54.5);doc.setDrawColor(255,64,82);doc.line(40,94,572,94);doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Mortgage Payment Summary',200,36);
   doc.setFont('helvetica','normal'); doc.setFontSize(10);
-  doc.text('Joseph Kohn  ·  NMLS #2732442  ·  (845) 637-1765  ·  jkohn@thecapitalm.com', 100, 58);
+  doc.text('Joseph Kohn  ·  NMLS #2732442  ·  (845) 637-1765  ·  jkohn@thecapitalm.com', 200, 53, {maxWidth:365});
   doc.setFontSize(11);
-  doc.text('Mortgage Payment Summary — ' + addr, 100, 78);
+  doc.text(addr, 200, 78, {maxWidth:365});
 
   y = 128;
   doc.setTextColor(...ink);
