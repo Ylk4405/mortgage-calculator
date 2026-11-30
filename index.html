@@ -346,31 +346,31 @@
           <span class="lbl" style="margin-top:8px;display:block;">Closing Costs (NY Est.)</span>
           <div class="cash-side-num" id="cash_cc">$13,111</div>
         </div>
-        <div class="breakdown" id="cash_breakdown">
+        <div class="breakdown" id="cash_breakdown"><p class="note">Edit any amount. Custom amounts stay fixed across scenarios; reset to restore automatic estimates.</p><button type="button" class="btn ghost" id="reset_costs">Reset to defaults</button>
           <div class="bd-group-title"><span>Government Taxes</span><span id="bd_gov_total"></span></div>
-          <div class="bd-line"><span>Mortgage Tax — Buyer's Portion (1.05%)</span><span id="bd_mt_buyer"></span></div>
-          <div class="bd-line"><span>Mortgage Tax — Lender's Portion (0.25%)</span><span id="bd_mt_lender"></span></div>
+          <div class="bd-line"><span>Mortgage Tax — Buyer's Portion</span><input aria-label="Mortgage Tax — Buyer's Portion" type="number" min="0" step="0.01" data-cost="mtBuyer" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Mortgage Tax — Lender's Portion</span><input aria-label="Mortgage Tax — Lender's Portion" type="number" min="0" step="0.01" data-cost="mtLender" style="width:115px;padding:5px" ></div>
 
           <div class="bd-group-title"><span>Title Insurance</span><span id="bd_title_total"></span></div>
-          <div class="bd-line"><span>Owner's Policy</span><span id="bd_title_owner"></span></div>
-          <div class="bd-line"><span>Loan Policy</span><span id="bd_title_loan"></span></div>
+          <div class="bd-line"><span>Owner's Policy</span><input aria-label="Owner's Policy" type="number" min="0" step="0.01" data-cost="titleOwner" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Loan Policy</span><input aria-label="Loan Policy" type="number" min="0" step="0.01" data-cost="titleLoanPolicy" style="width:115px;padding:5px" ></div>
 
           <div class="bd-group-title"><span>Title Company Fees</span><span id="bd_tf_total">$1,035</span></div>
-          <div class="bd-line"><span>Bankruptcy Search</span><span>$50</span></div>
-          <div class="bd-line"><span>Patriot's Search</span><span>$20</span></div>
-          <div class="bd-line"><span>Overnights</span><span>$50</span></div>
-          <div class="bd-line"><span>Waiver of Arbitration</span><span>$50</span></div>
-          <div class="bd-line"><span>Environmental Endorsement</span><span>$50</span></div>
-          <div class="bd-line"><span>Escrow Service Fee</span><span>$50</span></div>
-          <div class="bd-line"><span>Mortgage Recording Fee</span><span>$200</span></div>
-          <div class="bd-line"><span>Deed Recording Fee</span><span>$145</span></div>
-          <div class="bd-line"><span>Municipal Searches</span><span>$295</span></div>
-          <div class="bd-line"><span>Transfer Tax Filing Fee</span><span>$125</span></div>
+          <div class="bd-line"><span>Bankruptcy Search</span><input aria-label="Bankruptcy Search" type="number" min="0" step="0.01" data-cost="flat0" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Patriot's Search</span><input aria-label="Patriot's Search" type="number" min="0" step="0.01" data-cost="flat1" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Overnights</span><input aria-label="Overnights" type="number" min="0" step="0.01" data-cost="flat2" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Waiver of Arbitration</span><input aria-label="Waiver of Arbitration" type="number" min="0" step="0.01" data-cost="flat3" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Environmental Endorsement</span><input aria-label="Environmental Endorsement" type="number" min="0" step="0.01" data-cost="flat4" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Escrow Service Fee</span><input aria-label="Escrow Service Fee" type="number" min="0" step="0.01" data-cost="flat5" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Mortgage Recording Fee</span><input aria-label="Mortgage Recording Fee" type="number" min="0" step="0.01" data-cost="flat6" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Deed Recording Fee</span><input aria-label="Deed Recording Fee" type="number" min="0" step="0.01" data-cost="flat7" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Municipal Searches</span><input aria-label="Municipal Searches" type="number" min="0" step="0.01" data-cost="flat8" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Transfer Tax Filing Fee</span><input aria-label="Transfer Tax Filing Fee" type="number" min="0" step="0.01" data-cost="flat9" style="width:115px;padding:5px" ></div>
 
           <div class="bd-group-title"><span>Other Estimated Costs</span><span id="bd_other_total"></span></div>
-          <div class="bd-line"><span>Attorney Fee (estimate)</span><span id="bd_attorney">$2,000</span></div>
-          <div class="bd-line"><span>Lender Fees (origination, appraisal, underwriting)</span><span id="bd_lender_fees"></span></div>
-          <div class="bd-line"><span>Escrows &amp; Prepaids (≈2 mo. taxes + 2 mo. insurance)</span><span id="bd_escrows"></span></div>
+          <div class="bd-line"><span>Attorney Fee (estimate)</span><input aria-label="Attorney Fee (estimate)" type="number" min="0" step="0.01" data-cost="attorneyFee" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Lender Fees (origination, appraisal, underwriting)</span><input aria-label="Lender Fees (origination, appraisal, underwriting)" type="number" min="0" step="0.01" data-cost="lenderFees" style="width:115px;padding:5px" ></div>
+          <div class="bd-line"><span>Escrows &amp; Prepaids (≈2 mo. taxes + 2 mo. insurance)</span><input aria-label="Escrows &amp; Prepaids (≈2 mo. taxes + 2 mo. insurance)" type="number" min="0" step="0.01" data-cost="escrows" style="width:115px;padding:5px" ></div>
 
           <p class="bd-note">Title insurance, mortgage tax, and recording fees reflect typical NY title-company schedules. Attorney and lender fees are estimates — actual costs vary by provider and closing month.</p>
         </div>
@@ -411,7 +411,7 @@
       </div>
 
       <div class="btn-row">
-        <button class="btn ghost" id="pdf_btn">⬇ Download PDF Summary</button>
+        <fieldset style="width:100%;border:1px solid #d9e3f2;border-radius:8px"><legend>Include in PDF</legend><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_0" checked> Loan details</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_1" checked> Monthly payment</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_2" checked> Cash to close</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_3" checked> Closing cost breakdown</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_4" checked> Down payment comparison</label></fieldset><button class="btn ghost" id="pdf_btn">⬇ Download PDF Summary</button>
       </div>
 
     </div>
@@ -439,6 +439,7 @@ function pmiRateForCredit(band){
   return 1.30;
 }
 
+let costOverrides={};const flatDefaults=[50,20,50,50,50,50,200,145,295,125];const cost=(k,v)=>Object.hasOwn(costOverrides,k)?costOverrides[k]:v;
 function computeScenario(price, down, rate, termYrs, taxYr, insYr, hoaMo, creditBand, noPmiOverride){
   const downPct = price>0 ? (down/price*100) : 0;
   const loan = Math.max(price-down,0);
@@ -455,23 +456,23 @@ function computeScenario(price, down, rate, termYrs, taxYr, insYr, hoaMo, credit
   const totalMonthly = pi+tax+ins+hoa+pmi;
 
   // ---- NY-style closing cost breakdown ----
-  const mtBuyer = loan*0.0105;
-  const mtLender = loan*0.0025;
+  const mtBuyer = cost('mtBuyer',loan*0.0105);
+  const mtLender = cost('mtLender',loan*0.0025);
   const govTaxes = mtBuyer+mtLender;
-  const titleOwner = price*0.0045;
-  const titleLoanPolicy = loan*0.0010;
+  const titleOwner = cost('titleOwner',price*0.0045);
+  const titleLoanPolicy = cost('titleLoanPolicy',loan*0.0010);
   const titleInsurance = titleOwner+titleLoanPolicy;
-  const titleFeesFlat = 50+20+50+50+50+50+200+145+295+125; // 1035
-  const attorneyFee = 2000;
-  const lenderFees = Math.round((loan*0.00375)/25)*25;
-  const escrows = (taxYr/12*2)+(insYr/12*2);
+  const flatCosts=flatDefaults.map((v,i)=>cost('flat'+i,v));const titleFeesFlat=flatCosts.reduce((a,b)=>a+b,0); // 1035
+  const attorneyFee = cost('attorneyFee',2000);
+  const lenderFees = cost('lenderFees',Math.round((loan*0.00375)/25)*25);
+  const escrows = cost('escrows',(taxYr/12*2)+(insYr/12*2));
   const otherCosts = attorneyFee+lenderFees+escrows;
   const closingCosts = govTaxes+titleInsurance+titleFeesFlat+otherCosts;
   const cashToClose = down+closingCosts;
 
   return {price,down,downPct,loan,pi,principalPart,interestPart,tax,ins,hoa,pmi,pmiAnnualPct,totalMonthly,
           mtBuyer,mtLender,govTaxes,titleOwner,titleLoanPolicy,titleInsurance,titleFeesFlat,
-          attorneyFee,lenderFees,escrows,otherCosts,closingCosts,cashToClose};
+          attorneyFee,lenderFees,escrows,otherCosts,closingCosts,cashToClose,flatCosts};
 }
 
 function currentInputs(){
@@ -529,15 +530,17 @@ function recalc(){
   document.getElementById('cash_cc').textContent = fmt$(r.closingCosts);
 
   document.getElementById('bd_gov_total').textContent = fmt$(r.govTaxes);
-  document.getElementById('bd_mt_buyer').textContent = fmt$(r.mtBuyer);
-  document.getElementById('bd_mt_lender').textContent = fmt$(r.mtLender);
-  document.getElementById('bd_title_total').textContent = fmt$(r.titleInsurance);
-  document.getElementById('bd_title_owner').textContent = fmt$(r.titleOwner);
-  document.getElementById('bd_title_loan').textContent = fmt$(r.titleLoanPolicy);
-  document.getElementById('bd_other_total').textContent = fmt$(r.otherCosts);
-  document.getElementById('bd_lender_fees').textContent = fmt$(r.lenderFees);
-  document.getElementById('bd_escrows').textContent = fmt$(r.escrows);
 
+
+  document.getElementById('bd_title_total').textContent = fmt$(r.titleInsurance);
+
+
+  document.getElementById('bd_other_total').textContent = fmt$(r.otherCosts);
+
+
+
+  document.getElementById('bd_tf_total').textContent=fmt$(r.titleFeesFlat);
+  document.querySelectorAll('[data-cost]').forEach(e=>{let k=e.dataset.cost;if(document.activeElement!==e)e.value=Number((k.startsWith('flat')?r.flatCosts[Number(k.slice(4))]:r[k]).toFixed(2));});
   // PMI banner
   const banner = document.getElementById('pmi_banner');
   if(i.noPmi){
@@ -645,6 +648,7 @@ document.querySelectorAll('.card input, .card select, #addr').forEach(el=>{
 });
 document.getElementById('no_pmi_override').addEventListener('change', recalc);
 
+document.querySelectorAll('[data-cost]').forEach(e=>{e.addEventListener('input',()=>{if(e.value==='')delete costOverrides[e.dataset.cost];else costOverrides[e.dataset.cost]=Math.max(0,Number(e.value)||0);recalc()});e.addEventListener('blur',recalc)});document.getElementById('reset_costs').onclick=()=>{costOverrides={};recalc()};
 recalc();
 
 /* ---------------- Save plan (localStorage, per-browser) ---------------- */
@@ -681,7 +685,7 @@ document.getElementById('save_plan_btn').addEventListener('click', ()=>{
   plans.unshift({
     name, addr: document.getElementById('addr').value, price: i.price, down: i.down,
     downPct: r.downPct, rate: i.rate, term: i.term, tax: i.tax, ins: i.ins, hoa: i.hoa,
-    credit: i.credit, noPmi: i.noPmi, totalMonthly: r.totalMonthly, cashToClose: r.cashToClose
+    credit: i.credit, noPmi: i.noPmi, costOverrides:{...costOverrides}, totalMonthly: r.totalMonthly, cashToClose: r.cashToClose
   });
   savePlans(plans.slice(0,20));
   nameInput.value = '';
@@ -708,7 +712,7 @@ document.getElementById('plans_list').addEventListener('click', e=>{
     document.getElementById('hoa').value = p.hoa;
     document.getElementById('credit').value = p.credit;
     document.getElementById('no_pmi_override').checked = !!p.noPmi;
-    syncDownInputs(p.downPct);
+    costOverrides=p.costOverrides||{};syncDownInputs(p.downPct);
     recalc();
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -717,6 +721,8 @@ renderPlans();
 
 /* ---------------- PDF export ---------------- */
 document.getElementById('pdf_btn').addEventListener('click', ()=>{
+  const include=i=>document.getElementById('pdf_section_'+i).checked;
+  if(![0,1,2,3,4].some(include)){alert('Select at least one section.');return;}
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({unit:'pt', format:'letter'});
   const navy=[10,42,82], blue=[27,95,214], soft=[91,107,132], ink=[18,32,56], gold=[201,161,74];
@@ -744,8 +750,7 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
   y = 128;
   doc.setTextColor(...ink);
   doc.setFont('helvetica','bold'); doc.setFontSize(13);
-  doc.text('Total Monthly Payment: ' + fmt$(r.totalMonthly), margin, y);
-  y += 22;
+  if(include(1)){doc.text('Total Monthly Payment: ' + fmt$(r.totalMonthly), margin, y);y += 22;}
 
   doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...soft);
   const rows = [
@@ -762,7 +767,7 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     ['Closing Costs (NY est.)', fmt$(r.closingCosts)],
     ['Total Cash to Close', fmt$(r.cashToClose)],
   ];
-  rows.forEach(([label,value])=>{
+  rows.filter((_,i)=>include(i<5?0:i<10?1:2)).forEach(([label,value])=>{
     doc.setTextColor(...soft);
     doc.text(label, margin, y);
     doc.setTextColor(...ink);
@@ -772,29 +777,31 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     y += 22;
   });
 
+  if(include(3)){
   y += 8;
   doc.setFont('helvetica','bold'); doc.setFontSize(11.5); doc.setTextColor(...blue);
   doc.text('Closing Cost Breakdown (NY Estimate)', margin, y);
   y += 16;
   doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
   const ccRows = [
-    ["Mortgage Tax — Buyer's Portion (1.05%)", fmt$(r.mtBuyer)],
-    ["Mortgage Tax — Lender's Portion (0.25%)", fmt$(r.mtLender)],
+    ["Mortgage Tax — Buyer's Portion", fmt$(r.mtBuyer)],
+    ["Mortgage Tax — Lender's Portion", fmt$(r.mtLender)],
     ["Title Insurance — Owner's Policy", fmt$(r.titleOwner)],
     ["Title Insurance — Loan Policy", fmt$(r.titleLoanPolicy)],
-    ['Title Company Fees (flat schedule)', fmt$(r.titleFeesFlat)],
+    ...["Bankruptcy Search","Patriot's Search","Overnights","Waiver of Arbitration","Environmental Endorsement","Escrow Service Fee","Mortgage Recording Fee","Deed Recording Fee","Municipal Searches","Transfer Tax Filing Fee"].map((l,i)=>[l,fmt$(r.flatCosts[i])]),
     ['Attorney Fee (estimate)', fmt$(r.attorneyFee)],
     ['Lender Fees (origination, appraisal, underwriting)', fmt$(r.lenderFees)],
     ['Escrows & Prepaids (≈2mo tax + 2mo insurance)', fmt$(r.escrows)],
   ];
-  ccRows.forEach(([label,value])=>{
+  ccRows.forEach(([label,value])=>{if(y>700){doc.addPage();y=margin;}
     doc.setTextColor(...soft); doc.text(label, margin, y);
     doc.setTextColor(...ink); doc.text(value, 440, y);
     y += 15;
   });
   y += 10;
   doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(...navy);
-  doc.text('Total Closing Costs: ' + fmt$(r.closingCosts), margin, y);
+  if(y>700){doc.addPage();y=margin;}doc.text('Total Closing Costs: ' + fmt$(r.closingCosts), margin, y);}
+  if(include(4)){if(y>540){doc.addPage();y=margin;}
 
   y += 26;
   doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...blue);
@@ -815,6 +822,7 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     y += 17;
   });
 
+  }
   y += 18;
   if(y>680){ doc.addPage(); y=margin; }
   doc.setFont('helvetica','italic'); doc.setFontSize(8.5); doc.setTextColor(...soft);
