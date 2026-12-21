@@ -907,18 +907,23 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
       return null;
     }
     const r = computeScenario(i.price, i.down, i.rate, i.term, i.tax, i.ins, i.hoa, i.credit, i.noPmi);
-    if (![r.totalMonthly, r.closingCosts, r.escrows].every(Number.isFinite)) {
+    if (![r.totalMonthly, r.closingCosts, r.pi, r.tax + r.ins].every(Number.isFinite)) {
       feedback('Check the scenario amounts before exporting.');
       return null;
     }
     return {
       payment: fmt$(r.totalMonthly) + '/mo',
+      extras: [
+        r.pmi > 0 ? 'PMI ' + fmt$(r.pmi) + '/mo' : '',
+        r.hoa > 0 ? 'HOA ' + fmt$(r.hoa) + '/mo' : ''
+      ].filter(Boolean).join(' + '),
       rows: [
         ['Purchase price', fmt$(r.price)],
         ['Down payment', fmt$(r.down) + ' (' + +(r.downPct.toFixed(2)) + '%)'],
         ['Interest rate', i.rate + '%'],
         ['Estimated closing costs (total)', fmt$(r.closingCosts)],
-        ['Includes escrow & prepaids', fmt$(r.escrows)]
+        ['Monthly principal & interest (P&I)', fmt$(r.pi) + '/mo'],
+        ['Est. monthly escrow (tax & insurance)', fmt$(r.tax + r.ins) + '/mo']
       ]
     };
   }
@@ -927,8 +932,10 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     const data = scenario();
     if (!data) return;
     const text = [
-      warning.join(' '), '', 'Estimated total monthly payment: ' + data.payment,
+      warning.join(' '), '',
       ...data.rows.map(([label, value]) => label + ': ' + value),
+      ...(data.extras ? ['Total also includes ' + data.extras] : []),
+      'Estimated total monthly payment: ' + data.payment,
       '', nameLine, contact
     ].join('\n');
     try {
@@ -945,12 +952,12 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     try {
       const canvas = document.createElement('canvas');
       canvas.width = 1440;
-      canvas.height = 1060;
+      canvas.height = data.extras ? 1200 : 1156;
       const c = canvas.getContext('2d');
       if (!c) throw new Error('Canvas unavailable');
       c.scale(2, 2);
       const navy = '#10285d', red = '#a1273d', muted = '#324565', blueTint = '#f0f5fd';
-      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 530);
+      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, canvas.height / 2);
       c.fillStyle = red; c.fillRect(0, 0, 720, 5);
       function draw(text, x, y, size, weight, color, align = 'left', maxWidth = 650) {
         c.fillStyle = color; c.textAlign = align;
@@ -972,18 +979,22 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
       ];
       topNotice.forEach((line, index) => draw(line, 316, 41 + index * 22, 18, 700, navy, 'left', 356));
 
-      c.fillStyle = blueTint; c.fillRect(34, 134, 652, 76);
-      c.fillStyle = red; c.fillRect(34, 134, 4, 76);
-      draw('Estimated total monthly payment', 52, 178, 21, 700, navy, 'left', 382);
-      draw(data.payment, 669, 181, 34, 700, navy, 'right', 235);
       data.rows.forEach(([label, value], index) => {
-        const y = 247 + 39 * index;
-        draw(label, 34, y, 20, 400, muted, 'left', 385);
-        draw(value, 686, y, 20, 700, navy, 'right', 250);
+        const y = 145 + 39 * index;
+        draw(label, 34, y, 20, 400, muted, 'left', 440);
+        draw(value, 686, y, 20, 700, navy, 'right', 195);
         c.fillStyle = '#dce5f2'; c.fillRect(34, y + 12, 652, 1);
       });
-      draw(nameLine, 34, 469, 20, 700, red);
-      draw(contact, 34, 499, 19, 400, navy);
+      if (data.extras) {
+        draw('Total also includes ' + data.extras, 34, 379, 17, 400, muted);
+      }
+      const paymentY = data.extras ? 400 : 378;
+      c.fillStyle = blueTint; c.fillRect(34, paymentY, 652, 76);
+      c.fillStyle = red; c.fillRect(34, paymentY, 4, 76);
+      draw('Estimated total monthly payment', 52, paymentY + 44, 21, 700, navy, 'left', 382);
+      draw(data.payment, 669, paymentY + 47, 34, 700, navy, 'right', 235);
+      draw(nameLine, 34, paymentY + 118, 20, 700, red);
+      draw(contact, 34, paymentY + 148, 19, 400, navy);
 
       const url = canvas.toDataURL('image/jpeg', 0.9);
       if (!url.startsWith('data:image/jpeg;')) throw new Error('JPEG unavailable');
