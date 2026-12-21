@@ -907,7 +907,7 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
       return null;
     }
     const r = computeScenario(i.price, i.down, i.rate, i.term, i.tax, i.ins, i.hoa, i.credit, i.noPmi);
-    if (![r.totalMonthly, r.escrows].every(Number.isFinite)) {
+    if (![r.totalMonthly, r.closingCosts, r.escrows].every(Number.isFinite)) {
       feedback('Check the scenario amounts before exporting.');
       return null;
     }
@@ -917,7 +917,8 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
         ['Purchase price', fmt$(r.price)],
         ['Down payment', fmt$(r.down) + ' (' + +(r.downPct.toFixed(2)) + '%)'],
         ['Interest rate', i.rate + '%'],
-        ['Escrow & prepaids at closing', fmt$(r.escrows)]
+        ['Estimated closing costs (total)', fmt$(r.closingCosts)],
+        ['Includes escrow & prepaids', fmt$(r.escrows)]
       ]
     };
   }
@@ -944,12 +945,12 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     try {
       const canvas = document.createElement('canvas');
       canvas.width = 1440;
-      canvas.height = 1040;
+      canvas.height = 1120;
       const c = canvas.getContext('2d');
       if (!c) throw new Error('Canvas unavailable');
       c.scale(2, 2);
       const navy = '#10285d', red = '#a1273d', muted = '#324565', blueTint = '#f0f5fd';
-      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 520);
+      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 560);
       c.fillStyle = red; c.fillRect(0, 0, 720, 5);
       c.fillStyle = blueTint; c.fillRect(0, 5, 720, 75);
       function draw(text, x, y, size, weight, color, align = 'left', maxWidth = 650) {
@@ -976,8 +977,8 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
         draw(value, 686, y, 20, 700, navy, 'right', 250);
         c.fillStyle = '#dce5f2'; c.fillRect(34, y + 12, 652, 1);
       });
-      draw(nameLine, 34, 453, 20, 700, red);
-      draw(contact, 34, 483, 19, 400, navy);
+      draw(nameLine, 34, 493, 20, 700, red);
+      draw(contact, 34, 523, 19, 400, navy);
 
       const url = canvas.toDataURL('image/jpeg', 0.9);
       if (!url.startsWith('data:image/jpeg;')) throw new Error('JPEG unavailable');
