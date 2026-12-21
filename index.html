@@ -746,71 +746,47 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
   const i = currentInputs();
   const r = lastResult;
 
-  const pageWidth = 612, right = pageWidth - margin;
-  doc.addImage(document.getElementById('capital_logo').src, 'PNG', margin, 30, 132, 49.6);
-  doc.setTextColor(...navy); doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
-  doc.text('Mortgage Payment Summary', 201, 48);
-  doc.setDrawColor(...gold); doc.setLineWidth(1);
-  doc.line(margin, 91, right, 91);
+  const right = 612 - margin, officerX = 361, red = [153,29,51];
+  doc.addImage(document.getElementById('capital_logo').src, 'PNG', margin, 36, 112, 42.1);
+  doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...red);
+  doc.text('Joseph Kohn', officerX, 47);
+  doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...navy);
+  ['Loan Originator | NMLS #2792442', '(845) 637-1765', 'jkohn@thecapitalm.com']
+    .forEach((line, idx) => doc.text(line, officerX, 62 + idx * 12));
+  doc.setDrawColor(193,207,225); doc.setLineWidth(0.7);
+  doc.line(margin, 101, right, 101);
+  doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.setTextColor(...navy);
+  doc.text('Mortgage Payment Summary', 306, 129, {align:'center'});
 
-  const cardY = 106, gutter = 14, pad = 14;
-  const cardW = (right - margin - gutter) / 2;
-  const preparedFor = [];
-  const addDetail = (value, size, bold) => {
+  let borrowerY = 160;
+  const addBorrowerLine = (value, size, bold, color) => {
     if (!value) return;
-    doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
-    preparedFor.push({lines:doc.splitTextToSize(value, cardW - 2 * pad), size, bold});
-  };
-  addDetail(borrowerName, 14, true);
-  addDetail(borrowerAddress ? 'Address: ' + borrowerAddress : '', 10, false);
-  addDetail(borrowerPhone ? 'Phone: ' + borrowerPhone : '', 10, false);
-  const cardH = Math.max(104, 42 + preparedFor.reduce((sum, detail) => sum + detail.lines.length * 14 + 4, 0));
-  const card = (x, label) => {
-    doc.setFillColor(246,249,254); doc.setDrawColor(217,227,242); doc.setLineWidth(0.6);
-    doc.roundedRect(x, cardY, cardW, cardH, 7, 7, 'FD');
-    doc.setTextColor(...soft); doc.setFont('helvetica','bold'); doc.setFontSize(9);
-    doc.text(label, x + pad, cardY + 22);
-  };
-  if (preparedFor.length) {
-    card(margin, 'PREPARED FOR');
-    let detailY = cardY + 44;
-    preparedFor.forEach(({lines,size,bold}) => {
-      doc.setTextColor(...(bold ? navy : ink)); doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
-      lines.forEach(line => { doc.text(line, margin + pad, detailY); detailY += 14; });
-      detailY += 4;
+    doc.setFont('helvetica',bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor(...color);
+    doc.splitTextToSize(value, 260).forEach(line => {
+      doc.text(line, margin, borrowerY);
+      borrowerY += 13;
     });
+  };
+  if (borrowerName || borrowerAddress || borrowerPhone) {
+    addBorrowerLine('Prepared for', 9, false, soft);
+    addBorrowerLine(borrowerName, 11, true, ink);
+    addBorrowerLine(borrowerAddress, 9.5, false, soft);
+    addBorrowerLine(borrowerPhone, 9.5, false, soft);
   }
-  const byX = preparedFor.length ? margin + cardW + gutter : margin;
-  card(byX, 'PREPARED BY');
-  doc.setTextColor(...navy); doc.setFont('helvetica','bold'); doc.setFontSize(14);
-  doc.text('Joseph Kohn', byX + pad, cardY + 44);
-  doc.setTextColor(...ink); doc.setFont('helvetica','normal'); doc.setFontSize(10);
-  ['NMLS #2792442', '(845) 637-1765', 'jkohn@thecapitalm.com'].forEach((line, index) => {
-    doc.text(line, byX + pad, cardY + 61 + index * 14);
-  });
-  y = cardY + cardH + 29;
   if (propertyAddress) {
-    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...soft);
-    doc.splitTextToSize('Property: ' + propertyAddress, right - margin)
-      .forEach(line => { doc.text(line, margin, y); y += 14; });
-    y += 10;
+    if (borrowerY > 160) borrowerY += 5;
+    addBorrowerLine('Property: ' + propertyAddress, 9.5, false, soft);
   }
-
+  y = Math.max(borrowerY, 163) + 24;
   if (include(1)) {
-    const paymentY = y - 10, paymentH = 70;
-    doc.setFillColor(...navy);
-    doc.roundedRect(margin, paymentY, right - margin, paymentH, 7, 7, 'F');
-    doc.setTextColor(221,232,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-    doc.text('ESTIMATED TOTAL MONTHLY PAYMENT', margin + 16, paymentY + 22);
-    doc.setTextColor(255,255,255); doc.setFontSize(26);
-    const amount = fmt$(r.totalMonthly);
-    doc.text(amount, margin + 16, paymentY + 53);
-    const amountWidth = doc.getTextWidth(amount);
-    doc.setTextColor(221,232,255); doc.setFont('helvetica','normal'); doc.setFontSize(11);
-    doc.text('per month', margin + 24 + amountWidth, paymentY + 52);
-    y = paymentY + paymentH + 24;
+    const label = 'Total Monthly Payment:';
+    doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(...navy);
+    doc.text(label, margin, y);
+    const labelWidth = doc.getTextWidth(label);
+    doc.setFontSize(15);
+    doc.text(fmt$(r.totalMonthly), margin + labelWidth + 5, y);
+    y += 29;
   }
-
   doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...soft);
   const rows = [
     ['Purchase Price', fmt$(r.price)],
