@@ -945,40 +945,40 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
     try {
       const canvas = document.createElement('canvas');
       canvas.width = 1440;
-      canvas.height = 1120;
+      canvas.height = 1060;
       const c = canvas.getContext('2d');
       if (!c) throw new Error('Canvas unavailable');
       c.scale(2, 2);
       const navy = '#10285d', red = '#a1273d', muted = '#324565', blueTint = '#f0f5fd';
-      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 560);
+      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 530);
       c.fillStyle = red; c.fillRect(0, 0, 720, 5);
-      c.fillStyle = blueTint; c.fillRect(0, 5, 720, 75);
+      c.fillStyle = blueTint; c.fillRect(0, 5, 720, 59);
       function draw(text, x, y, size, weight, color, align = 'left', maxWidth = 650) {
         c.fillStyle = color; c.textAlign = align;
         c.font = weight + ' ' + size + 'px Arial, sans-serif';
         c.fillText(text, x, y, maxWidth);
       }
-      warning.forEach((line, index) => draw(line, 34, 35 + index * 25, 20, 700, navy));
+      warning.forEach((line, index) => draw(line, 34, 28 + index * 21, 18, 700, navy));
       const logo = byId('capital_logo');
       if (logo && logo.complete && logo.naturalWidth && logo.naturalHeight) {
-        c.drawImage(logo, 34, 98, 112, 112 * logo.naturalHeight / logo.naturalWidth);
+        c.drawImage(logo, 34, 75, 112, 112 * logo.naturalHeight / logo.naturalWidth);
       } else {
-        draw('Capital M', 34, 124, 24, 700, navy);
+        draw('Capital M', 34, 101, 24, 700, navy);
       }
-      draw('Mortgage snapshot', 686, 128, 26, 700, navy, 'right', 475);
+      draw('Mortgage snapshot', 686, 105, 26, 700, navy, 'right', 475);
 
-      c.fillStyle = blueTint; c.fillRect(34, 158, 652, 76);
-      c.fillStyle = red; c.fillRect(34, 158, 4, 76);
-      draw('Estimated total monthly payment', 52, 202, 21, 700, navy, 'left', 382);
-      draw(data.payment, 669, 205, 34, 700, navy, 'right', 235);
+      c.fillStyle = blueTint; c.fillRect(34, 134, 652, 76);
+      c.fillStyle = red; c.fillRect(34, 134, 4, 76);
+      draw('Estimated total monthly payment', 52, 178, 21, 700, navy, 'left', 382);
+      draw(data.payment, 669, 181, 34, 700, navy, 'right', 235);
       data.rows.forEach(([label, value], index) => {
-        const y = 271 + 39 * index;
+        const y = 247 + 39 * index;
         draw(label, 34, y, 20, 400, muted, 'left', 385);
         draw(value, 686, y, 20, 700, navy, 'right', 250);
         c.fillStyle = '#dce5f2'; c.fillRect(34, y + 12, 652, 1);
       });
-      draw(nameLine, 34, 493, 20, 700, red);
-      draw(contact, 34, 523, 19, 400, navy);
+      draw(nameLine, 34, 469, 20, 700, red);
+      draw(contact, 34, 499, 19, 400, navy);
 
       const url = canvas.toDataURL('image/jpeg', 0.9);
       if (!url.startsWith('data:image/jpeg;')) throw new Error('JPEG unavailable');
