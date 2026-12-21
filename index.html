@@ -952,20 +952,25 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
       const navy = '#10285d', red = '#a1273d', muted = '#324565', blueTint = '#f0f5fd';
       c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 530);
       c.fillStyle = red; c.fillRect(0, 0, 720, 5);
-      c.fillStyle = blueTint; c.fillRect(0, 5, 720, 59);
       function draw(text, x, y, size, weight, color, align = 'left', maxWidth = 650) {
         c.fillStyle = color; c.textAlign = align;
         c.font = weight + ' ' + size + 'px Arial, sans-serif';
         c.fillText(text, x, y, maxWidth);
       }
-      warning.forEach((line, index) => draw(line, 34, 28 + index * 21, 18, 700, navy));
       const logo = byId('capital_logo');
       if (logo && logo.complete && logo.naturalWidth && logo.naturalHeight) {
-        c.drawImage(logo, 34, 75, 112, 112 * logo.naturalHeight / logo.naturalWidth);
+        c.drawImage(logo, 34, 20, 112, 112 * logo.naturalHeight / logo.naturalWidth);
       } else {
-        draw('Capital M', 34, 101, 24, 700, navy);
+        draw('Capital M', 34, 48, 24, 700, navy);
       }
-      draw('Mortgage snapshot', 686, 105, 26, 700, navy, 'right', 475);
+      draw('Mortgage Snapshot', 34, 91, 26, 700, navy, 'left', 255);
+      c.fillStyle = blueTint; c.fillRect(301, 19, 385, 79);
+      const topNotice = [
+        'Your actual rate, payment, and costs',
+        'could be higher. Get an official Loan',
+        'Estimate before choosing a loan.'
+      ];
+      topNotice.forEach((line, index) => draw(line, 316, 41 + index * 22, 18, 700, navy, 'left', 356));
 
       c.fillStyle = blueTint; c.fillRect(34, 134, 652, 76);
       c.fillStyle = red; c.fillRect(34, 134, 4, 76);
