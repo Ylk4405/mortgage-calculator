@@ -410,6 +410,15 @@
       </div>
 
       <div class="btn-row">
+        <fieldset style="width:100%;border:1px solid #d9e3f2;border-radius:8px">
+          <legend>Borrower details (optional)</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px">
+            <div><label for="pdf_borrower_name">Borrower name</label><input type="text" id="pdf_borrower_name" maxlength="100" autocomplete="off"></div>
+            <div><label for="pdf_borrower_address">Borrower address</label><input type="text" id="pdf_borrower_address" maxlength="180" autocomplete="off"></div>
+            <div><label for="pdf_borrower_phone">Borrower phone</label><input type="tel" id="pdf_borrower_phone" maxlength="40" autocomplete="off"></div>
+          </div>
+          <small style="display:block;margin-top:8px">These details go in the downloaded PDF and are not saved with plans.</small>
+        </fieldset>
         <fieldset style="width:100%;border:1px solid #d9e3f2;border-radius:8px"><legend>Include in PDF</legend><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_0" checked> Loan details</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_1" checked> Monthly payment</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_2" checked> Cash to close</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_3" checked> Closing cost breakdown</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_4" checked> Down payment comparison</label></fieldset><button class="btn ghost" id="pdf_btn">⬇ Download PDF Summary</button>
       </div>
 
@@ -703,6 +712,7 @@ document.getElementById('plans_list').addEventListener('click', e=>{
   if(e.target.classList.contains('load')){
     const p = plans[+idx];
     document.getElementById('addr').value = p.addr || '';
+    ['name','address','phone'].forEach(key => { document.getElementById('pdf_borrower_' + key).value = ''; });
     document.getElementById('price').value = p.price;
     document.getElementById('rate').value = p.rate;
     document.getElementById('term').value = p.term;
@@ -728,20 +738,78 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
   const margin = 54;
   let y = margin;
 
-  const addr = document.getElementById('addr').value || 'Property address not provided';
+  const readPdfField = (id, max) => document.getElementById(id).value.trim().replace(/\s+/g, ' ').slice(0, max);
+  const propertyAddress = readPdfField('addr', 180);
+  const borrowerName = readPdfField('pdf_borrower_name', 100);
+  const borrowerAddress = readPdfField('pdf_borrower_address', 180);
+  const borrowerPhone = readPdfField('pdf_borrower_phone', 40);
   const i = currentInputs();
   const r = lastResult;
 
-  doc.setFillColor(255,255,255);doc.rect(0,0,612,96,'F');doc.addImage(document.getElementById('capital_logo').src,'PNG',40,15,145,54.5);doc.setDrawColor(255,64,82);doc.line(40,94,572,94);doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Mortgage Payment Summary',200,36);
-  doc.setFont('helvetica','normal'); doc.setFontSize(10);
-  doc.text('Joseph Kohn  ·  NMLS #2792442  ·  (845) 637-1765  ·  jkohn@thecapitalm.com', 200, 53, {maxWidth:365});
-  doc.setFontSize(11);
-  doc.text(addr, 200, 78, {maxWidth:365});
+  const pageWidth = 612, right = pageWidth - margin;
+  doc.addImage(document.getElementById('capital_logo').src, 'PNG', margin, 30, 132, 49.6);
+  doc.setTextColor(...navy); doc.setFont('helvetica', 'bold'); doc.setFontSize(18);
+  doc.text('Mortgage Payment Summary', 201, 48);
+  doc.setDrawColor(...gold); doc.setLineWidth(1);
+  doc.line(margin, 91, right, 91);
 
-  y = 128;
-  doc.setTextColor(...ink);
-  doc.setFont('helvetica','bold'); doc.setFontSize(13);
-  if(include(1)){doc.text('Total Monthly Payment: ' + fmt$(r.totalMonthly), margin, y);y += 22;}
+  const cardY = 106, gutter = 14, pad = 14;
+  const cardW = (right - margin - gutter) / 2;
+  const preparedFor = [];
+  const addDetail = (value, size, bold) => {
+    if (!value) return;
+    doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
+    preparedFor.push({lines:doc.splitTextToSize(value, cardW - 2 * pad), size, bold});
+  };
+  addDetail(borrowerName, 14, true);
+  addDetail(borrowerAddress ? 'Address: ' + borrowerAddress : '', 10, false);
+  addDetail(borrowerPhone ? 'Phone: ' + borrowerPhone : '', 10, false);
+  const cardH = Math.max(104, 42 + preparedFor.reduce((sum, detail) => sum + detail.lines.length * 14 + 4, 0));
+  const card = (x, label) => {
+    doc.setFillColor(246,249,254); doc.setDrawColor(217,227,242); doc.setLineWidth(0.6);
+    doc.roundedRect(x, cardY, cardW, cardH, 7, 7, 'FD');
+    doc.setTextColor(...soft); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+    doc.text(label, x + pad, cardY + 22);
+  };
+  if (preparedFor.length) {
+    card(margin, 'PREPARED FOR');
+    let detailY = cardY + 44;
+    preparedFor.forEach(({lines,size,bold}) => {
+      doc.setTextColor(...(bold ? navy : ink)); doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size);
+      lines.forEach(line => { doc.text(line, margin + pad, detailY); detailY += 14; });
+      detailY += 4;
+    });
+  }
+  const byX = preparedFor.length ? margin + cardW + gutter : margin;
+  card(byX, 'PREPARED BY');
+  doc.setTextColor(...navy); doc.setFont('helvetica','bold'); doc.setFontSize(14);
+  doc.text('Joseph Kohn', byX + pad, cardY + 44);
+  doc.setTextColor(...ink); doc.setFont('helvetica','normal'); doc.setFontSize(10);
+  ['NMLS #2792442', '(845) 637-1765', 'jkohn@thecapitalm.com'].forEach((line, index) => {
+    doc.text(line, byX + pad, cardY + 61 + index * 14);
+  });
+  y = cardY + cardH + 29;
+  if (propertyAddress) {
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...soft);
+    doc.splitTextToSize('Property: ' + propertyAddress, right - margin)
+      .forEach(line => { doc.text(line, margin, y); y += 14; });
+    y += 10;
+  }
+
+  if (include(1)) {
+    const paymentY = y - 10, paymentH = 70;
+    doc.setFillColor(...navy);
+    doc.roundedRect(margin, paymentY, right - margin, paymentH, 7, 7, 'F');
+    doc.setTextColor(221,232,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text('ESTIMATED TOTAL MONTHLY PAYMENT', margin + 16, paymentY + 22);
+    doc.setTextColor(255,255,255); doc.setFontSize(26);
+    const amount = fmt$(r.totalMonthly);
+    doc.text(amount, margin + 16, paymentY + 53);
+    const amountWidth = doc.getTextWidth(amount);
+    doc.setTextColor(221,232,255); doc.setFont('helvetica','normal'); doc.setFontSize(11);
+    doc.text('per month', margin + 24 + amountWidth, paymentY + 52);
+    y = paymentY + paymentH + 24;
+  }
 
   doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...soft);
   const rows = [
@@ -769,6 +837,8 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
   });
 
   if(include(3)){
+  // Keep the closing cost table together when it cannot fit in the remaining space.
+  if (y + 52 + 16 * 15 > 700) { doc.addPage(); y = margin; }
   y += 8;
   doc.setFont('helvetica','bold'); doc.setFontSize(11.5); doc.setTextColor(...blue);
   doc.text('Closing Cost Breakdown (NY Estimate)', margin, y);
