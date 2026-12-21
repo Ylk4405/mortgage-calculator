@@ -420,6 +420,12 @@
           <small style="display:block;margin-top:8px">These details go in the downloaded PDF and are not saved with plans.</small>
         </fieldset>
         <fieldset style="width:100%;border:1px solid #d9e3f2;border-radius:8px"><legend>Include in PDF</legend><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_0" checked> Loan details</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_1" checked> Monthly payment</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_2" checked> Cash to close</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_3" checked> Closing cost breakdown</label><label style="display:inline-block;margin:8px"><input type="checkbox" id="pdf_section_4" checked> Down payment comparison</label></fieldset><button class="btn ghost" id="pdf_btn">⬇ Download PDF Summary</button>
+        <button class="btn ghost" type="button" id="quick_jpeg">Download JPEG Summary</button>
+        <button class="btn ghost" type="button" id="quick_copy">Copy Text Summary</button>
+        <div style="flex:1 0 100%" id="quick_feedback" hidden>
+          <small id="quick_status" role="status"></small>
+          <textarea id="quick_text" aria-label="Mortgage summary to copy" rows="8" style="display:block;width:100%;margin-top:6px" readonly hidden></textarea>
+        </div>
       </div>
 
     </div>
@@ -872,6 +878,121 @@ document.getElementById('pdf_btn').addEventListener('click', ()=>{
 
   doc.save('capital-m-mortgage-summary.pdf');
 });
+
+/* ---------------- Quick exports ---------------- */
+(() => {
+  const byId = id => document.getElementById(id);
+  const warning = [
+    'Your actual rate, payment, and costs could be higher.',
+    'Get an official Loan Estimate before choosing a loan.'
+  ];
+  const nameLine = 'Joseph Kohn | Capital M | NMLS #2792442';
+  const contact = '(845) 637-1765 | jkohn@thecapitalm.com';
+  const feedback = (message, manualText = '') => {
+    byId('quick_feedback').hidden = false;
+    byId('quick_status').textContent = message;
+    const box = byId('quick_text');
+    box.hidden = !manualText;
+    box.style.display = manualText ? 'block' : 'none';
+    box.value = manualText;
+    if (manualText) { box.focus(); box.select(); }
+  };
+
+  function scenario() {
+    const i = currentInputs();
+    if (!Object.values(i).every(value => typeof value === 'boolean' || Number.isFinite(value)) ||
+        i.price <= 0 || i.term <= 0 || i.down < 0 || i.down > i.price ||
+        [i.rate, i.tax, i.ins, i.hoa].some(value => value < 0)) {
+      feedback('Enter a valid mortgage scenario first.');
+      return null;
+    }
+    const r = computeScenario(i.price, i.down, i.rate, i.term, i.tax, i.ins, i.hoa, i.credit, i.noPmi);
+    if (![r.totalMonthly, r.escrows].every(Number.isFinite)) {
+      feedback('Check the scenario amounts before exporting.');
+      return null;
+    }
+    return {
+      payment: fmt$(r.totalMonthly) + '/mo',
+      rows: [
+        ['Purchase price', fmt$(r.price)],
+        ['Down payment', fmt$(r.down) + ' (' + +(r.downPct.toFixed(2)) + '%)'],
+        ['Interest rate', i.rate + '%'],
+        ['Escrow & prepaids at closing', fmt$(r.escrows)]
+      ]
+    };
+  }
+
+  byId('quick_copy').addEventListener('click', async () => {
+    const data = scenario();
+    if (!data) return;
+    const text = [
+      warning.join(' '), '', 'Estimated total monthly payment: ' + data.payment,
+      ...data.rows.map(([label, value]) => label + ': ' + value),
+      '', nameLine, contact
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      feedback('Copied. Paste it into a text message.');
+    } catch {
+      feedback('Copy the selected summary into your text message.', text);
+    }
+  });
+
+  byId('quick_jpeg').addEventListener('click', () => {
+    const data = scenario();
+    if (!data) return;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1440;
+      canvas.height = 1040;
+      const c = canvas.getContext('2d');
+      if (!c) throw new Error('Canvas unavailable');
+      c.scale(2, 2);
+      const navy = '#10285d', red = '#a1273d', muted = '#324565', blueTint = '#f0f5fd';
+      c.fillStyle = '#fff'; c.fillRect(0, 0, 720, 520);
+      c.fillStyle = red; c.fillRect(0, 0, 720, 5);
+      c.fillStyle = blueTint; c.fillRect(0, 5, 720, 75);
+      function draw(text, x, y, size, weight, color, align = 'left', maxWidth = 650) {
+        c.fillStyle = color; c.textAlign = align;
+        c.font = weight + ' ' + size + 'px Arial, sans-serif';
+        c.fillText(text, x, y, maxWidth);
+      }
+      warning.forEach((line, index) => draw(line, 34, 35 + index * 25, 20, 700, navy));
+      const logo = byId('capital_logo');
+      if (logo && logo.complete && logo.naturalWidth && logo.naturalHeight) {
+        c.drawImage(logo, 34, 98, 112, 112 * logo.naturalHeight / logo.naturalWidth);
+      } else {
+        draw('Capital M', 34, 124, 24, 700, navy);
+      }
+      draw('Mortgage snapshot', 686, 128, 26, 700, navy, 'right', 475);
+
+      c.fillStyle = blueTint; c.fillRect(34, 158, 652, 76);
+      c.fillStyle = red; c.fillRect(34, 158, 4, 76);
+      draw('Estimated total monthly payment', 52, 202, 21, 700, navy, 'left', 382);
+      draw(data.payment, 669, 205, 34, 700, navy, 'right', 235);
+      data.rows.forEach(([label, value], index) => {
+        const y = 271 + 39 * index;
+        draw(label, 34, y, 20, 400, muted, 'left', 385);
+        draw(value, 686, y, 20, 700, navy, 'right', 250);
+        c.fillStyle = '#dce5f2'; c.fillRect(34, y + 12, 652, 1);
+      });
+      draw(nameLine, 34, 453, 20, 700, red);
+      draw(contact, 34, 483, 19, 400, navy);
+
+      const url = canvas.toDataURL('image/jpeg', 0.9);
+      if (!url.startsWith('data:image/jpeg;')) throw new Error('JPEG unavailable');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'capital-m-mortgage-summary.jpg';
+      document.body.append(link);
+      try { link.click(); } finally { link.remove(); }
+      feedback('JPEG ready. Attach it to your message.');
+    } catch {
+      feedback('JPEG download is unavailable in this browser. You can copy the text summary instead.');
+    }
+  });
+})();
+
 </script>
 </body>
 </html>
